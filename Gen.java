@@ -5,17 +5,16 @@ import java.util.Random;
 
 class Gen {
     private List<List<Integer>> individuos = new ArrayList<>();
-    
+
     private static int taxaCruza;
     private static int taxaMut;
     private static int tamanhoPop;
     private static int lenGene;
-    
 
     public Gen() {
-        
+
     }
-    
+
     public Gen(int taxaMut, int tamanhoPop, int lenGene, int taxaCruza) {
         if (taxaMut < 0) {
             this.taxaMut = 0;
@@ -45,11 +44,11 @@ class Gen {
             this.tamanhoPop = tamanhoPop;
         }
     }
-    
+
     public int getMutacao() {
         return this.taxaMut;
     }
-    
+
     public void setMutacao(int taxaMut) {
         if (taxaMut < 0) {
             this.taxaMut = 0;
@@ -63,7 +62,7 @@ class Gen {
     public int getCruza() {
         return this.taxaCruza;
     }
-    
+
     public void setCruza(int taxaCruza) {
         if (taxaCruza < 0) {
             this.taxaCruza = 0;
@@ -73,11 +72,11 @@ class Gen {
             this.taxaCruza = taxaCruza;
         }
     }
-    
+
     public int getLenGene() {
         return this.lenGene;
     }
-    
+
     public void setLenGene(int lenGene) {
         if (lenGene < 0) {
             this.lenGene = 1;
@@ -90,22 +89,22 @@ class Gen {
         return this.tamanhoPop;
     }
 
-    public void setTamPop() {
+    public void setTamPop(int tamanhoPop) {
         if (tamanhoPop < 0) {
             this.tamanhoPop = 1;
         } else {
             this.tamanhoPop = tamanhoPop;
         }
     }
-    
+
     public List<List<Integer>> getLista() {
         return this.individuos;
     }
-    
+
     public void addLista(List<Integer> lista) {
         if (lista.size() < this.lenGene) {
             int diferenca = this.lenGene - lista.size();
-            
+
             for (int i = 0; i < diferenca; i++) {
                 lista.add(0);
             }
@@ -114,20 +113,20 @@ class Gen {
                 lista.remove(j);
             }
         }
-        
+
         this.individuos.add(lista);
     }
-    
+
     public void mutar(List<Integer> lista, Random rand) {
         for (int i = 0; i < lista.size(); i++) {
             int mutacao = rand.nextInt(this.lenGene) + 1;
-    
+
             if (mutacao <= this.taxaMut) {
                 lista.set(i, rand.nextInt(10));
             }
         }
     }
-    
+
     public void mutarLista(Random rand) {
         for (List<Integer> lista : this.individuos) {
             mutar(lista, rand);
@@ -161,15 +160,15 @@ class Gen {
         List<Integer> filhoB = new ArrayList<>();
 
         int pontoCorte = rand.nextInt(lenGene - 1) + 1;
-        
-        for (int j = 0; j < i; j++) {
+
+        for (int j = 0; j < pontoCorte; j++) {
             filhoA.add(individuoA.get(j));
-            filhoB.add(individuoA.get(j));
+            filhoB.add(individuoB.get(j));
         }
 
-        for (int j = 0; j < i; j++) {
-            filhoB.add(individuoB.get(j));
+        for (int j = pontoCorte; j < lenGene; j++) {
             filhoA.add(individuoB.get(j));
+            filhoB.add(individuoA.get(j));
         }
 
         lista.add(filhoA);
@@ -179,14 +178,14 @@ class Gen {
     }
 
     public void cruzamento(Random rand) {
-        for (int i = 0; i < individuos.size(); i++) {
+        for (int i = 0; i < individuos.size() - 1; i += 2) {
             int cruzar = rand.nextInt(100);
 
             if (cruzar < this.taxaCruza) {
                 List<List<Integer>> lista = crossOver(this.individuos.get(i), this.individuos.get(i + 1), rand);
 
-                this.individuos.set(i, lista.get(i));
-                this.individuos.set(i + 1, lista.get(i + 1));
+                this.individuos.set(i, lista.get(0));
+                this.individuos.set(i + 1, lista.get(1));
             }
         }
     }
@@ -199,5 +198,37 @@ class Gen {
                 this.individuos.set(i, gerarIndividuo(rand));
             }
         }
+    }
+
+    public int calcularFitness(List<Integer> individuo) {
+        int fitness = 0;
+        for (int gene : individuo) {
+            fitness += gene;
+        }
+        return fitness;
+    }
+
+    public void selecaoTorneio(Random rand) {
+        List<List<Integer>> novaPopulacao = new ArrayList<>();
+        int tamanhoTorneio = 3;
+
+        for (int i = 0; i < this.tamanhoPop; i++) {
+            List<Integer> melhor = null;
+            int melhorFitness = -1;
+
+            for (int j = 0; j < tamanhoTorneio; j++) {
+                List<Integer> sorteado = this.individuos.get(rand.nextInt(this.tamanhoPop));
+                int fitnessSorteado = calcularFitness(sorteado);
+
+                if (melhor == null || fitnessSorteado > melhorFitness) {
+                    melhor = sorteado;
+                    melhorFitness = fitnessSorteado;
+                }
+            }
+
+            novaPopulacao.add(new ArrayList<>(melhor));
+        }
+
+        this.individuos = novaPopulacao;
     }
 }
