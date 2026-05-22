@@ -1,6 +1,6 @@
 # 🧬 Otimização por Algoritmo Genético em Java
 
-Este repositório contém uma implementação educacional e robusta de um **Algoritmo Genético (AG)** em Java. O projeto é estruturado de forma limpa e modular em duas classes principais: `Gen.java` (o motor evolucionário contendo os operadores genéticos) e `Main.java` (o orquestrador do ciclo de vida das gerações).
+Este repositório contém uma implementação educacional e robusta de um **Algoritmo Genético (AG)** em Java, estruturada seguindo as melhores práticas de organização de pastas. O código-fonte está localizado no diretório `src/`, dividido em duas classes principais: `src/algorithm/Gen.java` (o motor evolucionário, no pacote `algorithm`) e `src/Main.java` (o orquestrador do ciclo de vida das gerações).
 
 O objetivo principal deste projeto é demonstrar de forma prática os conceitos de **Seleção Natural de Darwin**, aplicados à resolução de problemas de otimização numérica.
 
@@ -36,7 +36,7 @@ graph TD
 
 ## 🛠️ Detalhes das Engrenagens
 
-### 1. A Classe `Gen.java` (Motor da Evolução)
+### 1. A Classe `Gen.java` (em `src/algorithm/Gen.java`)
 
 A classe `Gen` gerencia o estado da população (`List<List<Integer>> individuos`) e encapsula toda a lógica matemática e os operadores genéticos.
 
@@ -72,7 +72,7 @@ Ao instanciar a classe, definimos as leis do ambiente biológico:
 
 ---
 
-### 2. A Classe `Main.java` (Orquestrador)
+### 2. A Classe `Main.java` (em `src/Main.java`)
 
 A classe `Main` define o ponto de entrada da aplicação (`main`) e configura os parâmetros iniciais da evolução:
 
@@ -96,18 +96,20 @@ Você pode compilar e executar o projeto diretamente no seu terminal. Certifique
 
 ### 1. Compilação
 
-Compile ambos os arquivos Java no diretório do projeto:
+Para manter o diretório do projeto limpo, os arquivos compilados são direcionados para a pasta `bin/`. A partir da raiz do projeto, execute:
 
 ```bash
-javac Gen.java Main.java
+javac -d bin src/Main.java src/algorithm/Gen.java
 ```
+
+*(Nota: O compilador criará automaticamente o diretório `bin/` e organizará as classes compiladas seguindo a estrutura de pacotes).*
 
 ### 2. Execução
 
-Rode a classe principal:
+Rode o projeto informando a pasta `bin/` no Classpath (`-cp`):
 
 ```bash
-java Main
+java -cp bin Main
 ```
 
 ---

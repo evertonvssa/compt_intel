@@ -1,9 +1,10 @@
+package algorithm;
+
 import java.util.List;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Random;
 
-class Gen {
+public class Gen {
     private List<List<Integer>> individuos = new ArrayList<>();
 
     private static int taxaCruza;

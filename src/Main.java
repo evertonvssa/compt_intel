@@ -1,5 +1,6 @@
 import java.util.Random;
 import java.util.List;
+import algorithm.Gen;
 
 public class Main {
     public static void main(String[] args) {
